@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nordic Bank — Din Digitala Bank</title>
+  <link rel="icon" type="image/svg+xml" href="NB.svg" />
+  <style>
+    :root {
+      --max-width: 980px;
+      --gap: 1.25rem;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.82); 
+      --border: rgba(255, 255, 255, 0.65);
+      --shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #0f172a;
+      background-image: linear-gradient(135deg, rgba(254, 243, 199, 0.82), rgba(253, 242, 233, 0.85), rgba(238, 242, 255, 0.88)), url('photo.avif');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .site {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--gap);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .site-nav {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.05);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    nav button {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    nav button.active, nav button:hover {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.76) 100%), 
+                  url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-radius: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #334155;
+      max-width: 620px;
+      margin: 0 auto 1.75rem auto;
+      line-height: 1.55;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+      width: auto;
+      min-width: 160px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card-photo {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card-photo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    .card-photo-header {
+      height: 160px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .card-photo-badge {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card-photo-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .feature-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      color: #0f172a;
+    }
+
+    .feature-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.2rem 0 0.4rem 0;
+    }
+
+    .feature-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(5px);
+      color: #0f172a;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: rgba(226, 232, 240, 0.9);
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .balance-box {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+
+    .sim-result-box {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .sim-result-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .progress-bar-bg {
+      background: rgba(0, 0, 0, 0.08);
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.25rem 0;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-right: 0.4rem;
+    }
+
+    .visual-growth-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+      background: #e2e8f0;
+    }
+
+    .visual-growth-principal {
+      background: var(--accent);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .visual-growth-interest {
+      background: var(--success);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .account-card {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .advisor-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .positive { color: var(--success); font-weight: 600; }
+    .negative { color: var(--danger); font-weight: 600; }
+
+    .action-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: white;
+      padding: 0.85rem 1.25rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 2000;
+      font-weight: 500;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #0f172a;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" onclick="switchView('home')">
+          <img src="NB.svg" alt="Nordic Bank Logotyp" class="brand-logo" />
+          <span>Nordic Bank</span>
+        </a>
+        
+        <nav id="public-nav">
+          <ul>
+            <li><button class="public-nav-btn active" onclick="switchView('home')">Hem</button></li>
+            <li><button class="public-nav-btn" onclick="switchView('contact')">Kontakt</button></li>
+            <li><button class="public-nav-btn" onclick="openAuth('login')">Logga in</button></li>
+          </ul>
+        </nav>
+
+        <nav id="app-nav" style="display: none;">
+          <ul>
+            <li><button class="nav-btn active" onclick="switchView('dashboard')">Konto</button></li>
+            <li><button class="nav-btn" onclick="switchView('stocks')">Aktier</button></li>
+            <li><button class="nav-btn" onclick="switchView('sim')">Simulering</button></li>
+            <li><button class="nav-btn" onclick="switchView('history')">Historik</button></li>
+            <li><button class="nav-btn" onclick="switchView('contact')">Kontakt</button></li>
+            <li><button class="nav-btn" onclick="logout()">Logga ut</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home-view" class="view active">
+        <div class="card hero">
+          <h1>En bank byggd för hela livet.</h1>
+          <p>Trygghet för familjen, högre sparränta och enkel aktiehandel – utformad för att ge dig mer frihet i vardagen.</p>
+          <div class="hero-buttons">
+            <button class="btn" onclick="openAuth('register')">Bli kund på 2 min</button>
+            <button class="btn btn-secondary" onclick="openAuth('login')">Logga in med BankID</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card feature-card-photo">
+            <div class="card-photo-header" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80');">
+              <span class="card-photo-badge">Barn & Familj</span>
+            </div>
+            <div class="card-photo-body">
+              <div class="feature-title">Tryggt framtidssparande</div>
+              <div class="feature-value">3,85% sparränta</div>
+              <div class="feature-desc">Starta ett automatiskt månadssparande för barnen eller familjens buffert med statlig insättningsgaranti.</div>
+            </div>
+          </div>
+
+          <div class="card feature-card-photo">
+            <div class="card-photo-header" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80');">
+              <span class="card-photo-badge">Drömboendet</span>
+            </div>
+            <div class="card-photo-body">
+              <div class="feature-title">Bolån med personlig rådgivning</div>
+              <div class="feature-value">Lånelöfte på 5 min</div>
+              <div class="feature-desc">Vi hjälper dig hela vägen till nycklarna. Räkna på ditt framtida boende och få schyssta villkor.</div>
+            </div>
+          </div>
+
+          <div class="card feature-card-photo">
+            <div class="card-photo-header" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80');">
+              <span class="card-photo-badge">Enkel Vardag</span>
+            </div>
+            <div class="card-photo-body">
+              <div class="feature-title">Slipp onödiga avgifter</div>
+              <div class="feature-value">0 kr / mån</div>
+              <div class="feature-desc">Kontaktlöst betalkort, Swish och Apple/Google Pay ingår helt utan dolda årsavgifter.</div>
+            </div>
+          </div>
+
+          <div class="card feature-card-photo">
+            <div class="card-photo-header" style="background-image: url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80');">
+              <span class="card-photo-badge">Investeringar</span>
+            </div>
+            <div class="card-photo-body">
+              <div class="feature-title">Enkel aktie- & fondhandel</div>
+              <div class="feature-value">0 kr courtage</div>
+              <div class="feature-desc">Bygg din portfölj direkt i appen. Handla aktier och fonder utan avgifter första halvåret.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center; padding: 2.5rem 1.5rem; margin-top: 1.5rem; background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(238,242,255,0.8));">
+          <h2 style="margin-top: 0; font-size: 1.75rem;">Redo att förenkla din privatekonomi?</h2>
+          <p style="color: var(--muted); max-width: 500px; margin: 0 auto 1.5rem auto;">Öppna ditt konto digitalt med Mobilt BankID på två minuter.</p>
+          <button class="btn" style="width: auto; min-width: 220px;" onclick="openAuth('register')">Öppna konto gratis</button>
+        </div>
+      </section>
+
+      <section id="auth-view" class="view">
+        <div class="card" style="max-width: 420px; margin: 2rem auto;">
+          <h2 id="auth-title">Logga in på Nordic Bank</h2>
+          
+          <form id="auth-form" onsubmit="handleAuth(event)">
+            <div class="form-group">
+              <label for="username">Användarnamn / Personnummer</label>
+              <input type="text" id="username" required placeholder="ÅÅMMDD-XXXX eller alex123" />
+            </div>
+            <div class="form-group">
+              <label for="password">Lösenord</label>
+              <input type="password" id="password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn" id="auth-btn">Logga in med BankID</button>
+          </form>
+
+          <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem;">
+            <span id="auth-toggle-text">Har du inget konto?</span>
+            <a href="#" onclick="toggleAuthMode(event)" id="auth-toggle-link" style="color: var(--accent); font-weight: 600;">Skapa konto</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="view">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+            <div>
+              <h3 style="margin: 0 0 0.25rem 0;">Välkommen tillbaka, <span id="user-display"></span>! 👋</h3>
+              <p style="color: var(--muted); margin: 0;">Samlat saldo för dina konton i Nordic Bank</p>
+            </div>
+            <span class="tag">Visa Debit Aktivt</span>
+          </div>
+          <div class="balance-box"><span id="balance">12 500</span> SEK</div>
+
+          <div style="margin-top: 1.25rem;">
+            <div class="account-card">
+              <div>
+                <strong>💳 Privatkonto / Lönekonto</strong><br/>
+                <span style="font-size: 0.8rem; color: var(--muted);">SE89 5000 0000 1234 5678</span>
+              </div>
+              <div><strong>12 500 SEK</strong></div>
+            </div>
+
+            <div class="account-card">
+              <div>
+                <strong>🌱 Sparkonto Buffert (3,85%)</strong><br/>
+                <span style="font-size: 0.8rem; color: var(--muted);">SE89 5000 0000 9876 5432</span>
+              </div>
+              <div><strong style="color: var(--success);">45 000 SEK</strong></div>
+            </div>
+          </div>
+          
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600;">
+              <span>🎯 Sparmål: Familjesemester 2026</span>
+              <span>18 500 / 25 000 SEK (74%)</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 74%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h4 style="margin-top: 0;">💳 Sätt in pengar (Swish)</h4>
+            <div class="form-group">
+              <input type="number" id="deposit-amount" placeholder="Belopp i SEK" min="1" />
+            </div>
+            <button class="btn" onclick="depositMoney()">Sätt in med Swish</button>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-top: 0;">💸 Överför / Ta ut</h4>
+            <div class="form-group">
+              <input type="number" id="withdraw-amount" placeholder="Belopp i SEK" min="1" />
+            </div>
+            <button class="btn btn-secondary" onclick="withdrawMoney()">Gör överföring</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stocks-view" class="view">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h2 style="margin: 0;">Aktie- & Fondhandel</h2>
+              <p style="color: var(--muted); margin: 0.2rem 0 0 0; font-size: 0.9rem;">Bygg ditt långsiktiga sparande courtagefritt.</p>
+            </div>
+            <button class="btn" style="width: auto;" onclick="simulateMonth()">⚡ Simulera 1 månad</button>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bolag & Kategori</th>
+                  <th>Pris</th>
+                  <th>Trend</th>
+                  <th>Innehav</th>
+                  <th>Antal</th>
+                  <th>Åtgärd</th>
+                </tr>
+              </thead>
+              <tbody id="stock-list">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-view" class="view">
+        <div class="grid" style="margin-bottom: 1.25rem;">
+          <div class="card" style="padding: 1rem; text-align: center; margin-bottom: 0;">
+            <small style="color: var(--muted); font-weight: 600;">Inkomster denna månad</small>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--success);" id="hist-income-stat">+25 000 SEK</div>
+          </div>
+          <div class="card" style="padding: 1rem; text-align: center; margin-bottom: 0;">
+            <small style="color: var(--muted); font-weight: 600;">Utgifter denna månad</small>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--danger);" id="hist-expense-stat">-3 915 SEK</div>
+          </div>
+          <div class="card" style="padding: 1rem; text-align: center; margin-bottom: 0;">
+            <small style="color: var(--muted); font-weight: 600;">Netto Sparande</small>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--accent);" id="hist-net-stat">+21 085 SEK</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <h2>Transaktionshistorik</h2>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="filterHistory('all')">Alla</button>
+              <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="filterHistory('pos')">Inkomster</button>
+              <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="filterHistory('neg')">Utgifter</button>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Kategori & Beskrivning</th>
+                <th>Status</th>
+                <th>Belopp</th>
+              </tr>
+            </thead>
+            <tbody id="history-list">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sim-view" class="view">
+        <div class="card" style="max-width: 680px; margin: 0 auto;">
+          <h2>Sparsimulator (Ränta på ränta)</h2>
+          <p style="color: var(--muted);">Se hur ditt månadssparande kan växa över tid till barnen, boendet eller pensionen.</p>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem; width: auto;" onclick="applySimPreset('barn')">👶 Barnsparande</button>
+            <button class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem; width: auto;" onclick="applySimPreset('bostad')">🏡 Kontantinsats</button>
+            <button class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem; width: auto;" onclick="applySimPreset('pension')">🌴 Frihet & Pension</button>
+          </div>
+
+          <div class="grid">
+            <div class="form-group">
+              <label for="sim-start">Startkapital (SEK)</label>
+              <input type="number" id="sim-start" value="10000" min="0" oninput="calculateInvestment()" />
+            </div>
+
+            <div class="form-group">
+              <label for="sim-monthly">Månadssparande (SEK)</label>
+              <input type="number" id="sim-monthly" value="1000" min="0" oninput="calculateInvestment()" />
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="form-group">
+              <label for="sim-rate">Förväntad årsränta (%)</label>
+              <input type="number" id="sim-rate" value="7" step="0.5" min="0" oninput="calculateInvestment()" />
+            </div>
+
+            <div class="form-group">
+              <label for="sim-years">Spartid (År)</label>
+              <input type="number" id="sim-years" value="10" min="1" max="50" oninput="calculateInvestment()" />
+            </div>
+          </div>
+
+          <div class="sim-result-box">
+            <div style="font-weight: 600; color: var(--muted); margin-bottom: 0.25rem;">Uppskattat framtida värde</div>
+            <div class="sim-result-value" id="sim-result">198 234 SEK</div>
+            <div style="font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem;" id="sim-breakdown">
+              Ditt sparande: 130 000 SEK | Avkastning: 68 234 SEK
+            </div>
+
+            <div class="visual-growth-bar" id="growth-bar-container">
+              <div class="visual-growth-principal" id="bar-principal" style="width: 65%;" title="Eget sparande"></div>
+              <div class="visual-growth-interest" id="bar-interest" style="width: 35%;" title="Avkastning"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem;">
+              <span>■ Inbetalat kapital</span>
+              <span>■ Avkastning / Ränta</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1.25rem; text-align: center;">
+              <div style="background: rgba(255,255,255,0.65); padding: 0.65rem; border-radius: 0.5rem; border: 1px solid var(--border);">
+                <small style="color: var(--muted); display: block; font-weight: 600;">Efter 5 År</small>
+                <strong id="milestone-5" style="color: #0f172a; font-size: 0.95rem;">0 SEK</strong>
+              </div>
+              <div style="background: rgba(255,255,255,0.65); padding: 0.65rem; border-radius: 0.5rem; border: 1px solid var(--border);">
+                <small style="color: var(--muted); display: block; font-weight: 600;">Efter 10 År</small>
+                <strong id="milestone-10" style="color: #0f172a; font-size: 0.95rem;">0 SEK</strong>
+              </div>
+              <div style="background: rgba(255,255,255,0.65); padding: 0.65rem; border-radius: 0.5rem; border: 1px solid var(--border);">
+                <small style="color: var(--muted); display: block; font-weight: 600;">Efter 20 År</small>
+                <strong id="milestone-20" style="color: #0f172a; font-size: 0.95rem;">0 SEK</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.85rem; align-items: center; background: rgba(255,255,255,0.65); padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid var(--border);">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0;" alt="Anna" />
+            <div style="font-size: 0.85rem; color: #334155;">
+              <strong>Annas rådgivartips:</strong> "Nyckeln till ränta-på-ränta är inte hur mycket du sparar första dagen, utan att sätta upp en automatisk överföring varje månad och låta tiden göra jobbet!"
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact-view" class="view">
+        <div class="card" style="max-width: 580px; margin: 0 auto;">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2>Personlig Rådgivning & Kundservice</h2>
+            <p style="color: var(--muted); margin-top: 0.25rem;">
+              <span class="status-dot"></span> Kundtjänst är <strong>öppen dygnet runt</strong>
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 1rem; align-items: center; background: rgba(255,255,255,0.65); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--border); margin-bottom: 1.25rem;">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Personlig Rådgivare Anna" class="advisor-avatar" />
+            <div>
+              <strong style="font-size: 1.05rem;">Anna Lindqvist</strong><br/>
+              <span style="font-size: 0.85rem; color: var(--muted);">Din personliga privatrådgivare</span><br/>
+              <span style="font-size: 0.8rem; color: var(--accent); font-weight: 600;">Boka rådgivningssamtal</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <a href="tel:08123456" class="btn" style="text-decoration: none;">📞 Ring kundtjänst (08-123 456)</a>
+            <a href="mailto:support@nordicbank.se" class="btn btn-secondary" style="text-decoration: none;">✉️ Skicka ett meddelande</a>
+          </div>
+
+          <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+            <h4 style="margin-top: 0;">Vanliga frågor</h4>
+            <details style="margin-bottom: 0.5rem; cursor: pointer;">
+              <summary style="font-weight: 600;">Hur sätter jag in pengar via Swish?</summary>
+              <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem;">Skriv in beloppet under fliken "Konto" och klicka på "Sätt in med Swish". Pengarna syns direkt.</p>
+            </details>
+            <details style="cursor: pointer;">
+              <summary style="font-weight: 600;">Omfattas mina pengar av insättningsgarantin?</summary>
+              <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem;">Ja, alla konton hos Nordic Bank omfattas av den statliga insättningsgarantin upp till 1 050 000 SEK per kund.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Nordic Bank AB. Alla rättigheter förbehållna. Medlem av Insättningsgarantin.
+    </footer>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let currentUser = null;
+    let authMode = 'login';
+    let historyFilter = 'all';
+
+    let state = {
+      balance: 12500,
+      history: [
+        { date: '2026-03-01', category: '💼 Inkomst', desc: 'Lönutbetalning', amount: 25000, status: 'Klar' },
+        { date: '2026-03-02', category: '🛒 Mat & Inköp', desc: 'ICA Kvantum', amount: -850, status: 'Klar' },
+        { date: '2026-03-03', category: '📈 Sparande', desc: 'Månadssparande ISK', amount: -3000, status: 'Klar' },
+        { date: '2026-03-05', category: '☕ Nöje', desc: 'Espresso House', amount: -65, status: 'Klar' }
+      ],
+      stocks: [
+        { id: 'volvo', name: 'Volvo B', cat: 'Fordon & Industri', price: 270, change: 1.2, count: 10 },
+        { id: 'investor', name: 'Investor B', cat: 'Investmentbolag', price: 295, change: -0.8, count: 5 },
+        { id: 'spotify', name: 'Spotify', cat: 'Teknik', price: 3100, change: 3.4, count: 0 },
+        { id: 'ericsson', name: 'Ericsson B', cat: 'Telekom', price: 78, change: 0.0, count: 50 }
+      ]
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      
+      const targetView = document.getElementById(viewId + '-view');
+      if (targetView) targetView.classList.add('active');
+
+      const isAppView = ['dashboard', 'stocks', 'history', 'sim'].includes(viewId);
+      const activeNavId = isAppView ? 'app-nav' : 'public-nav';
+      
+      document.querySelectorAll(`#${activeNavId} button`).forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('onclick')?.includes(`'${viewId}'`)) {
+          btn.classList.add('active');
+        }
+      });
+
+      if (viewId === 'stocks') renderStocks();
+      if (viewId === 'history') renderHistory();
+      if (viewId === 'sim') calculateInvestment();
+      
+      window.scrollTo(0, 0);
+    }
+
+    function openAuth(mode) {
+      authMode = mode;
+      updateAuthUI();
+      switchView('auth');
+    }
+
+    function toggleAuthMode(e) {
+      e.preventDefault();
+      authMode = authMode === 'login' ? 'register' : 'login';
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const title = document.getElementById('auth-title');
+      const btn = document.getElementById('auth-btn');
+      const toggleText = document.getElementById('auth-toggle-text');
+      const toggleLink = document.getElementById('auth-toggle-link');
+
+      if (authMode === 'login') {
+        title.innerText = 'Logga in på Nordic Bank';
+        btn.innerText = 'Logga in med BankID';
+        toggleText.innerText = 'Har du inget konto?';
+        toggleLink.innerText = 'Skapa konto';
+      } else {
+        title.innerText = 'Bli kund hos Nordic Bank';
+        btn.innerText = 'Öppna konto med BankID';
+        toggleText.innerText = 'Har du redan ett konto?';
+        toggleLink.innerText = 'Logga in';
+      }
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('username').value.trim();
+      if (!userVal) return;
+
+      currentUser = userVal;
+      document.getElementById('user-display').innerText = currentUser;
+      
+      document.getElementById('public-nav').style.display = 'none';
+      document.getElementById('app-nav').style.display = 'block';
+
+      showToast(`Välkommen tillbaka, ${currentUser}!`);
+      updateDashboard();
+      switchView('dashboard');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('public-nav').style.display = 'block';
+      document.getElementById('app-nav').style.display = 'none';
+      showToast('Du har loggats ut.');
+      switchView('home');
+    }
+
+    function updateDashboard() {
+      document.getElementById('balance').innerText = state.balance.toLocaleString('sv-SE');
+    }
+
+    function depositMoney() {
+      const input = document.getElementById('deposit-amount');
+      const amount = parseFloat(input.value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      state.balance += amount;
+      state.history.unshift({
+        date: new Date().toISOString().split('T')[0],
+        category: '💳 Swish',
+        desc: 'Insättning på konto',
+        amount: amount,
+        status: 'Klar'
+      });
+
+      input.value = '';
+      updateDashboard();
+      showToast(`Satte in ${amount.toLocaleString('sv-SE')} SEK med Swish`);
+    }
+
+    function withdrawMoney() {
+      const input = document.getElementById('withdraw-amount');
+      const amount = parseFloat(input.value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      if (amount > state.balance) {
+        showToast('Medel saknas på kontot.');
+        return;
+      }
+
+      state.balance -= amount;
+      state.history.unshift({
+        date: new Date().toISOString().split('T')[0],
+        category: '💸 Uttag',
+        desc: 'Överföring till extern bank',
+        amount: -amount,
+        status: 'Klar'
+      });
+
+      input.value = '';
+      updateDashboard();
+      showToast(`Överförde ${amount.toLocaleString('sv-SE')} SEK`);
+    }
+
+    function renderStocks() {
+      const tbody = document.getElementById('stock-list');
+      tbody.innerHTML = '';
+
+      state.stocks.forEach((stock, idx) => {
+        const changeClass = stock.change >= 0 ? 'positive' : 'negative';
+        const changeSign = stock.change >= 0 ? '+' : '';
+        const trendIcon = stock.change >= 0 ? '📈' : '📉';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${stock.name}</strong><br/>
+            <span style="font-size: 0.75rem; color: var(--muted);">${stock.cat}</span>
+          </td>
+          <td><strong>${stock.price.toLocaleString('sv-SE')} SEK</strong></td>
+          <td class="${changeClass}">${trendIcon} ${changeSign}${stock.change.toFixed(1)}%</td>
+          <td><span class="tag">${stock.count} st</span></td>
+          <td><input type="number" id="stock-qty-${idx}" value="1" min="1" style="width: 65px; padding: 0.35rem;" /></td>
+          <td>
+            <div class="action-group">
+              <button class="btn" style="padding: 0.4rem 0.75rem; font-size: 0.85rem;" onclick="buyStock(${idx})">Köp</button>
+              <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.85rem;" onclick="sellStock(${idx})">Sälj</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function buyStock(idx) {
+      const stock = state.stocks[idx];
+      const qtyInput = document.getElementById(`stock-qty-${idx}`);
+      const qty = parseInt(qtyInput.value);
+      if (isNaN(qty) || qty <= 0) return;
+
+      const totalCost = stock.price * qty;
+      if (totalCost > state.balance) {
+        showToast('Du har inte tillräckligt med pengar på kontot.');
+        return;
+      }
+
+      state.balance -= totalCost;
+      stock.count += qty;
+      state.history.unshift({
+        date: new Date().toISOString().split('T')[0],
+        category: '📈 Aktieköp',
+        desc: `Köp ${qty}st ${stock.name}`,
+        amount: -totalCost,
+        status: 'Klar'
+      });
+
+      updateDashboard();
+      renderStocks();
+      showToast(`Köpte ${qty}st ${stock.name}`);
+    }
+
+    function sellStock(idx) {
+      const stock = state.stocks[idx];
+      const qtyInput = document.getElementById(`stock-qty-${idx}`);
+      const qty = parseInt(qtyInput.value);
+      if (isNaN(qty) || qty <= 0) return;
+
+      if (qty > stock.count) {
+        showToast('Du äger inte så många aktier.');
+        return;
+      }
+
+      const totalIncome = stock.price * qty;
+      state.balance += totalIncome;
+      stock.count -= qty;
+      state.history.unshift({
+        date: new Date().toISOString().split('T')[0],
+        category: '📉 Aktiesälj',
+        desc: `Sälj ${qty}st ${stock.name}`,
+        amount: totalIncome,
+        status: 'Klar'
+      });
+
+      updateDashboard();
+      renderStocks();
+      showToast(`Sålde ${qty}st ${stock.name}`);
+    }
+
+    function simulateMonth() {
+      state.stocks.forEach(stock => {
+        const factor = (Math.random() * 0.16) - 0.08; 
+        stock.change = factor * 100;
+        stock.price = Math.max(1, Math.round(stock.price * (1 + factor)));
+      });
+      renderStocks();
+      showToast('Uppdaterade aktiekurserna!');
+    }
+
+    function filterHistory(type) {
+      historyFilter = type;
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById('history-list');
+      tbody.innerHTML = '';
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      state.history.forEach(item => {
+        if (item.amount > 0) totalIncome += item.amount;
+        else totalExpense += Math.abs(item.amount);
+      });
+
+      const netSavings = totalIncome - totalExpense;
+
+      document.getElementById('hist-income-stat').innerText = `+${totalIncome.toLocaleString('sv-SE')} SEK`;
+      document.getElementById('hist-expense-stat').innerText = `-${totalExpense.toLocaleString('sv-SE')} SEK`;
+      document.getElementById('hist-net-stat').innerText = `${netSavings >= 0 ? '+' : ''}${netSavings.toLocaleString('sv-SE')} SEK`;
+
+      const filtered = state.history.filter(item => {
+        if (historyFilter === 'pos') return item.amount >= 0;
+        if (historyFilter === 'neg') return item.amount < 0;
+        return true;
+      });
+
+      filtered.forEach(item => {
+        const isPos = item.amount >= 0;
+        const cls = isPos ? 'positive' : 'negative';
+        const sign = isPos ? '+' : '';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-size: 0.85rem; color: var(--muted);">${item.date}</td>
+          <td>
+            <strong>${item.desc}</strong><br/>
+            <span style="font-size: 0.75rem; color: var(--muted);">${item.category}</span>
+          </td>
+          <td><span style="font-size: 0.75rem;" class="tag">${item.status}</span></td>
+          <td class="${cls}"><strong>${sign}${item.amount.toLocaleString('sv-SE')} SEK</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applySimPreset(preset) {
+      if (preset === 'barn') {
+        document.getElementById('sim-start').value = 5000;
+        document.getElementById('sim-monthly').value = 500;
+        document.getElementById('sim-rate').value = 7;
+        document.getElementById('sim-years').value = 18;
+      } else if (preset === 'bostad') {
+        document.getElementById('sim-start').value = 25000;
+        document.getElementById('sim-monthly').value = 3000;
+        document.getElementById('sim-rate').value = 6.5;
+        document.getElementById('sim-years').value = 5;
+      } else if (preset === 'pension') {
+        document.getElementById('sim-start').value = 50000;
+        document.getElementById('sim-monthly').value = 2000;
+        document.getElementById('sim-rate').value = 8;
+        document.getElementById('sim-years').value = 25;
+      }
+      calculateInvestment();
+      showToast(`Laddade förinställning!`);
+    }
+
+    function calculateInvestment() {
+      const start = parseFloat(document.getElementById('sim-start').value) || 0;
+      const monthly = parseFloat(document.getElementById('sim-monthly').value) || 0;
+      const rate = (parseFloat(document.getElementById('sim-rate').value) || 0) / 100;
+      const years = parseInt(document.getElementById('sim-years').value) || 0;
+
+      const monthlyRate = rate / 12;
+
+      function getFutureValue(numYears) {
+        let total = start;
+        const months = numYears * 12;
+        for (let i = 0; i < months; i++) {
+          total = total * (1 + monthlyRate) + monthly;
+        }
+        return Math.round(total);
+      }
+
+      const totalTarget = getFutureValue(years);
+      let totalInvested = start + (monthly * years * 12);
+      const profit = Math.max(0, totalTarget - totalInvested);
+
+      document.getElementById('sim-result').innerText = `${totalTarget.toLocaleString('sv-SE')} SEK`;
+      document.getElementById('sim-breakdown').innerText = 
+        `Ditt sparande: ${Math.round(totalInvested).toLocaleString('sv-SE')} SEK | Avkastning: ${Math.round(profit).toLocaleString('sv-SE')} SEK`;
+
+      const principalPct = totalTarget > 0 ? (totalInvested / totalTarget) * 100 : 100;
+      const interestPct = Math.max(0, 100 - principalPct);
+      document.getElementById('bar-principal').style.width = `${principalPct}%`;
+      document.getElementById('bar-interest').style.width = `${interestPct}%`;
+
+      document.getElementById('milestone-5').innerText = `${getFutureValue(5).toLocaleString('sv-SE')} SEK`;
+      document.getElementById('milestone-10').innerText = `${getFutureValue(10).toLocaleString('sv-SE')} SEK`;
+      document.getElementById('milestone-20').innerText = `${getFutureValue(20).toLocaleString('sv-SE')} SEK`;
+    }
+  </script>
+</body>
+</html>
